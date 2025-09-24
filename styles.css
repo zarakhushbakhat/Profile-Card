@@ -1,0 +1,164 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-size: 300% 300%;
+  animation: bgMove 12s infinite alternate ease-in-out;
+  perspective: 1000px;
+  color: #fff;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Card Container */
+.card-container {
+  width: 320px;
+  height: 440px;
+  position: relative;
+}
+
+/* Profile Card with 3D Flip */
+.profile-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+  cursor: pointer;
+}
+.card-container:hover .profile-card {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back Common */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Front Side */
+.card-front {
+  background: #1a1a2e;
+  color: #fff;
+}
+
+/* Profile Image Wrapper with Neon Glow */
+.img-wrapper {
+  width: 200px;   /* increased from 150px */
+  height: 200px;  /* increased from 150px */
+  border-radius: 25px;
+  padding: 6px;
+   background: linear-gradient(135deg, #c471ed, #ffffff, #7209b7);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 25px rgba(255, 117, 143, 0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.card-front:hover .img-wrapper {
+  transform: scale(1.05) rotate(3deg);
+  box-shadow: 0 0 35px rgba(196,113,237,0.8);
+}
+
+
+/* Name */
+.name {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: #fff;
+}
+.role {
+  font-size: 1.1em;
+  font-weight: 400;
+  margin-top: 5px;
+  color: #12c2e9;
+}
+
+/* Back Side */
+.card-back {
+  background: #121212;
+  color: #e0e0e0;
+  transform: rotateY(180deg);
+  padding: 25px 20px;
+  text-align: center;
+  border-radius: 20px;
+}
+.card-back h2 {
+  margin-bottom: 10px;
+  color: #f64f59;
+}
+.bio {
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.contact-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #12c2e9, #f64f59);
+  border-radius: 30px;
+  text-decoration: none;
+  margin-bottom: 15px;
+  transition: 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-btn:hover {
+  background: linear-gradient(135deg, #c471ed, #12c2e9);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(18,194,233,0.7);
+}
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.socials a {
+  font-size: 1.5em;
+  color: #12c2e9;
+  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+.socials a:hover {
+  transform: translateY(-4px);
+  color: #f64f59;
+  text-shadow: 0 0 10px rgba(246,79,89,0.8);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card-container {
+    width: 90%;
+    height: 400px;
+  }
+}
